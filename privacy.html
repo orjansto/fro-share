@@ -143,7 +143,7 @@
     <p>Frø is developed and operated by Ørjan Storås. You can reach us at <a href="mailto:contact@frø.app">contact@frø.app</a>.</p>
 
     <h2>What stays on your device</h2>
-    <p>The following data is stored locally on your phone only and is never sent to our servers:</p>
+    <p>The following data is stored locally on your phone and is never sent to our servers, except for the growing events, shared seeds and lookups described in the next section:</p>
     <ul>
       <li>Your seed inventory — cultivars, seed lots, quantities, notes</li>
       <li>Planting records and growing events</li>
@@ -152,6 +152,7 @@
       <li>Photos attached to planting events</li>
     </ul>
     <p>This data is yours. If you uninstall the app, it is deleted from your device. We cannot access it, recover it, or see it.</p>
+    <p>If you have turned on backup in your phone's own settings, the phone may include Frø's data in that backup, which is stored in your Google or Apple account. You can also save a copy yourself from Profile &rarr; Backup, and you choose where it goes.</p>
 
     <h2>What leaves your device</h2>
     <p>The following categories of data may leave your device depending on which features you use:</p>
@@ -162,8 +163,8 @@
     <p><strong>2. Seeds you share with others</strong><br>
     When you share a seed via the app, we store a snapshot of the cultivar and lot details alongside your display name and growing region (city or municipality). This lets the recipient see where the seeds came from and is part of the seed's provenance record. You choose when to share — nothing is shared automatically.</p>
 
-    <p><strong>3. Anonymized growing events</strong><br>
-    When you have a garden location set up and log growing events (sowing, germination, harvest, etc.), we automatically record anonymized data about when and where varieties are grown. This includes your municipality or postal code, the variety name, the event type, and the date. Your internal user ID is stored server-side alongside this data to enable deletion requests, but it is never visible to other users. We use this data in aggregate to help growers understand when and where varieties thrive. You can prevent this by removing your garden location in Profile settings.</p>
+    <p><strong>3. Growing events</strong><br>
+    When you have a garden location set up and log growing events (sowing, germination, harvest, etc.), we automatically record when and where varieties are grown. This includes your municipality and postal code, the variety name, the event type, and the date. Your internal user ID is stored server-side alongside this data, so that the events can be updated and deleted. Other users only see totals and averages per municipality, never your user ID or postal code. We use this data in aggregate to help growers understand when and where varieties thrive. You can prevent this by removing your garden location in Profile settings.</p>
 
     <p><strong>4. Seed packet photos (AI scanner only)</strong><br>
     When you use the seed packet scanner, the photo you take is sent to Google's Gemini API via our server to extract growing information. The photo is not stored by us — it is processed in real time and discarded. You choose when to use the scanner; no photos leave your device otherwise.</p>
@@ -182,7 +183,7 @@
       <li><strong>CARTO</strong> — provides the background images for the community map. Privacy notice at <a href="https://carto.com/privacy/" target="_blank">carto.com/privacy</a>.</li>
       <li><strong>Supabase</strong> — our database and authentication provider. Their privacy policy is at <a href="https://supabase.com/privacy" target="_blank">supabase.com/privacy</a>.</li>
       <li><strong>Google (Sign-in)</strong> — optional sign-in only. Used if you choose "Sign in with Google".</li>
-      <li><strong>Google Gemini</strong> — when you use the AI seed packet scanner or "Look up growing info", the seed packet image or variety name is sent to Google's Gemini API to extract or look up growing details. No personal data is included in these requests. Google's privacy policy is at <a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a>.</li>
+      <li><strong>Google Gemini</strong> — when you use the AI seed packet scanner or "Look up growing info", the seed packet image, or the variety name together with your garden's city and country, is sent to Google's Gemini API to extract or look up growing details. Your name, email address and postal code are not included. Google's privacy policy is at <a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a>.</li>
       <li><strong>MET Norway</strong> — receives your postal code to return historical frost data (Norwegian locations only). Privacy policy at <a href="https://www.met.no/en/privacy" target="_blank">met.no/en/privacy</a>.</li>
       <li><strong>Kartverket</strong> — receives your postal code to convert it to coordinates (Norwegian locations only). Privacy policy at <a href="https://www.kartverket.no/en/privacy" target="_blank">kartverket.no/en/privacy</a>.</li>
       <li><strong>Nominatim / OpenStreetMap</strong> — receives your postal code to look up your municipality name. Privacy policy at <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank">osmfoundation.org</a>.</li>
@@ -192,7 +193,7 @@
     <p>We process your data on the following legal bases under GDPR:</p>
     <ul>
       <li><strong>Contract</strong> — account details and shared seed data are processed to provide the service you signed up for.</li>
-      <li><strong>Legitimate interest</strong> — anonymized growing events are processed to improve the app and provide regional growing insights to the community. You can opt out by removing your garden location.</li>
+      <li><strong>Legitimate interest</strong> — growing events are processed to improve the app and provide regional growing insights to the community. You can opt out by removing your garden location.</li>
       <li><strong>Consent</strong> — if you sign in with Google, you consent to Google sharing your email and name with us at the point of sign-in.</li>
     </ul>
 
