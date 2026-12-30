@@ -91,17 +91,25 @@ export default async function handler(req, res) {
     generationConfig: { responseMimeType: "application/json", temperature: 0 },
   };
 
+  let lastStatus = 502;
   for (const model of MODELS) {
-    const upstream = await fetch(
-      `${GEMINI_BASE}/${model}:generateContent?key=${apiKey}`,
-      { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) },
-    ).catch(err => { throw new Error(`Network error: ${err.message}`); });
-
-    if (upstream.status === 503) continue;
+    let upstream;
+    try {
+      upstream = await fetch(`${GEMINI_BASE}/${model}:generateContent`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+        body: JSON.stringify(body),
+      });
+    } catch (err) {
+      console.error(`${model}: network error: ${err.message}`);
+      continue;
+    }
 
     if (!upstream.ok) {
-      const detail = await upstream.text().catch(() => upstream.statusText);
-      return res.status(upstream.status).json({ error: `Gemini error ${upstream.status}: ${detail}` });
+      console.error(`${model}: ${upstream.status}: ${await upstream.text().catch(() => "")}`);
+      lastStatus = upstream.status === 429 ? 429 : 502;
+      if ([404, 429, 500, 503].includes(upstream.status)) continue;
+      return res.status(lastStatus).json({ error: "Lookup failed" });
     }
 
     const json = await upstream.json();
@@ -111,9 +119,9 @@ export default async function handler(req, res) {
     try {
       return res.status(200).json(JSON.parse(text));
     } catch {
-      return res.status(502).json({ error: "Could not parse Gemini response", raw: text.slice(0, 200) });
+      return res.status(502).json({ error: "Could not parse Gemini response" });
     }
   }
 
-  return res.status(503).json({ error: "All models unavailable" });
+  return res.status(lastStatus).json({ error: "All models unavailable" });
 }
